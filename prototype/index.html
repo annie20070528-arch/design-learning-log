@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今天的審美觀察｜設計學習日誌</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f1ea; color: #282522; }
+    main { width: min(860px, 92vw); margin: 0 auto; padding: 42px 0 64px; }
+    .eyebrow { color: #8b5e3c; letter-spacing: .12em; font-size: .78rem; font-weight: 700; }
+    h1 { margin: 12px 0 14px; font-size: clamp(2.1rem, 8vw, 4rem); line-height: 1.05; }
+    p { line-height: 1.8; }
+    .intro { max-width: 600px; margin-bottom: 30px; }
+    .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0 30px; }
+    .progress-item { padding: 14px; border: 1px solid #e5ddd2; border-radius: 14px; background: #fffdf9; }
+    .progress-number { display: block; color: #8b5e3c; font-size: 1.5rem; font-weight: 800; }
+    .progress-label { color: #6e655d; font-size: .8rem; line-height: 1.4; }
+    .practice { margin-top: 28px; padding: 28px; background: #fffdf9; border: 1px solid #e5ddd2; border-radius: 20px; box-shadow: 0 12px 30px #4c382014; }
+    h2 { margin-top: 0; font-size: 1.35rem; }
+    .hint { color: #6e655d; font-size: .95rem; }
+    .designs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 22px 0 28px; }
+    .design-option { position: relative; cursor: pointer; }
+    .design-option input { position: absolute; opacity: 0; }
+    .artwork { min-height: 340px; padding: 14px; border-radius: 14px; background: #eee9e0; transition: transform .18s ease, outline .18s ease; }
+    .design-option:hover .artwork { transform: translateY(-3px); }
+    .design-option input:focus-visible + .artwork { outline: 3px solid #bf6d3d; outline-offset: 3px; }
+    .design-option input:checked + .artwork { outline: 4px solid #bf6d3d; outline-offset: 3px; }
+    .artwork img { display: block; width: 100%; height: 290px; object-fit: contain; background: #fff; border-radius: 8px; }
+    .artwork-info { padding: 11px 2px 0; font-size: .88rem; line-height: 1.55; }
+    .artwork-info strong { display: block; font-size: 1rem; }
+    .source-note { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid #e5ddd2; color: #6e655d; font-size: .78rem; line-height: 1.6; }
+    .source-note a { color: #8b5e3c; }
+    label[for="reason"] { display: block; margin: 14px 0 8px; font-weight: 700; }
+    textarea { width: 100%; min-height: 110px; padding: 12px 14px; border: 1px solid #d7cbbb; border-radius: 12px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+    textarea:focus { outline: 3px solid #f2c8a9; border-color: #bf6d3d; }
+    .criteria-title { margin: 22px 0 10px; font-weight: 700; }
+    .criteria { display: flex; flex-wrap: wrap; gap: 9px; }
+    .criteria label { display: flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid #d7cbbb; border-radius: 999px; background: #fff; cursor: pointer; }
+    .criteria input { accent-color: #8b5e3c; }
+    button { margin-top: 24px; padding: 12px 18px; border: 0; border-radius: 999px; background: #282522; color: #fffdf9; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #8b5e3c; }
+    .result { min-height: 28px; margin: 18px 0 0; color: #28634e; font-weight: 700; }
+    .reason-field { display:block; margin:14px 0 8px; font-weight:700; }
+    .history { margin-top:28px; padding:24px; background:#fffdf9; border:1px solid #e5ddd2; border-radius:20px; }
+    .history ol { padding-left:22px; }
+    .history li { margin:12px 0; line-height:1.65; }
+    .history-empty { color:#6e655d; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .actions button.secondary { background:#e9e0d5; color:#282522; }
+    @media (max-width: 580px) { main { padding-top: 30px; } .practice { padding: 20px; } .designs { grid-template-columns: 1fr; } .poster { min-height: 220px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">DESIGN LEARNING LOG · 01</div>
+    <h1>今天的審美觀察</h1>
+    <p class="intro">每次花約 20 分鐘比較設計作品，練習把「好看」說成具體理由，逐步建立自己的視覺判斷方法。目標：連續 5 週、每週 4 次，共完成 20 次觀察。</p>
+    <section class="progress" aria-label="練習進度">
+      <div class="progress-item"><span class="progress-number" id="session-progress">0 / 1</span><span class="progress-label">本次練習</span></div>
+      <div class="progress-item"><span class="progress-number" id="week-progress">0 / 4</span><span class="progress-label">本週觀察（目標 4 次）</span></div>
+      <div class="progress-item"><span class="progress-number" id="total-progress">0 / 20</span><span class="progress-label">五週累計（目標 20 次）</span></div>
+    </section>
+    <section class="practice" aria-label="審美比較練習">
+      <h2 id="question-title">今天的比較｜哪一張比較吸引你？</h2>
+      <p class="hint">先觀察兩張作品，再選出你比較喜歡的一張。試著寫出至少兩個具體理由。</p>
+      <div class="designs">
+        <label class="design-option">
+          <input type="radio" name="design" value="A">
+          <div class="artwork">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Theo_van_Doesburg_Design_for_a_poster.jpg" alt="Theo van Doesburg 約 1920 年 La Section d'Or 展覽海報設計">
+            <div class="artwork-info"><strong>A｜Theo van Doesburg</strong>La Section d’Or 展覽海報設計，約 1920 年</div>
+          </div>
+        </label>
+        <label class="design-option">
+          <input type="radio" name="design" value="B">
+          <div class="artwork">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Kunsthalle_Basel_Bodmer_Hartung_1952.jpg" alt="Emil Ruder 1952 年 Kunsthalle Basel 展覽海報">
+            <div class="artwork-info"><strong>B｜Emil Ruder</strong>Kunsthalle Basel 展覽海報，1952 年</div>
+          </div>
+        </label>
+      </div>
+      <p class="source-note">作品來源：<a href="https://commons.wikimedia.org/wiki/File:Theo_van_Doesburg_Design_for_a_poster.jpg" target="_blank" rel="noreferrer">Theo van Doesburg（Wikimedia Commons）</a>、<a href="https://commons.wikimedia.org/wiki/File:Kunsthalle_Basel_Bodmer_Hartung_1952.jpg" target="_blank" rel="noreferrer">Emil Ruder（Wikimedia Commons）</a>。兩筆資料頁均標示為 Public domain；練習頁保留作者與來源，方便查證。</p>
+      <label class="reason-field" for="reason-one">理由一</label>
+      <textarea id="reason-one" placeholder="例如：我喜歡它的色彩對比，視線會先落在標題上。"></textarea>
+      <label class="reason-field" for="reason-two">理由二</label>
+      <textarea id="reason-two" placeholder="例如：文字和圖像的距離讓版面看起來更平衡。"></textarea>
+      <div class="criteria-title">你是從哪些角度判斷？（可複選）</div>
+      <div class="criteria">
+        <label><input type="checkbox" value="色彩">色彩</label>
+        <label><input type="checkbox" value="字體">字體</label>
+        <label><input type="checkbox" value="排版">排版</label>
+        <label><input type="checkbox" value="留白">留白</label>
+        <label><input type="checkbox" value="構圖">構圖</label>
+      </div>
+      <div class="actions"><button id="complete" type="button">完成並保存觀察</button><button class="secondary" id="next-practice" type="button">換一組作品</button></div>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </section>
+    <section class="history" aria-labelledby="history-title"><h2 id="history-title">我的觀察紀錄</h2><div id="history-list" class="history-empty">完成第一次觀察後，紀錄會保存在這台裝置的瀏覽器中。</div></section>
+  </main>
+  <script>
+    const completeButton = document.querySelector('#complete');
+    const result = document.querySelector('#result');
+    const progressKey = 'design-learning-log-entries-v2';
+    const artworks = [
+      { name: 'Theo van Doesburg', title: 'La Section d’Or 展覽海報設計，約 1920 年', image: 'https://upload.wikimedia.org/wikipedia/commons/d/d2/Theo_van_Doesburg_Design_for_a_poster.jpg', alt: 'Theo van Doesburg 約 1920 年 La Section d’Or 展覽海報設計', source: 'Theo_van_Doesburg_Design_for_a_poster.jpg' },
+      { name: 'Emil Ruder', title: 'Kunsthalle Basel 展覽海報，1952 年', image: 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Kunsthalle_Basel_Bodmer_Hartung_1952.jpg', alt: 'Emil Ruder 1952 年 Kunsthalle Basel 展覽海報', source: 'Kunsthalle_Basel_Bodmer_Hartung_1952.jpg' }
+    ];
+    let entries = JSON.parse(localStorage.getItem(progressKey) || '[]');
+    let pair = artworks;
+    let currentEntryId = null;
+    const progressEls = {
+      session: document.querySelector('#session-progress'),
+      week: document.querySelector('#week-progress'),
+      total: document.querySelector('#total-progress')
+    };
+    function weekStart(date) {
+      const day = new Date(date); day.setHours(0,0,0,0);
+      day.setDate(day.getDate() - ((day.getDay() + 6) % 7)); return day;
+    }
+    function renderProgress() {
+      const now = weekStart(new Date());
+      const thisWeek = entries.filter(entry => weekStart(new Date(entry.date)).getTime() === now.getTime()).length;
+      progressEls.session.textContent = `${entries.length ? 1 : 0} / 1`;
+      progressEls.week.textContent = `${thisWeek} / 4`;
+      progressEls.total.textContent = `${entries.length} / 20`;
+    }
+    function renderHistory() {
+      const list = document.querySelector('#history-list');
+      if (!entries.length) { list.className = 'history-empty'; list.textContent = '完成第一次觀察後，紀錄會保存在這台裝置的瀏覽器中。'; return; }
+      list.className = ''; list.innerHTML = `<ol>${[...entries].reverse().map(entry => `<li><strong>${new Date(entry.date).toLocaleString('zh-TW')}｜選擇 ${entry.choice}</strong><br>理由：${entry.reasons.map(escapeHtml).join('；')}<br>觀察角度：${entry.criteria.map(escapeHtml).join('、')}</li>`).join('')}</ol>`;
+    }
+    function escapeHtml(value) { return value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
+    function renderPair() {
+      pair = Math.random() < .5 ? [...artworks] : [...artworks].reverse();
+      document.querySelectorAll('.design-option').forEach((option, index) => {
+        const art = pair[index]; const input = option.querySelector('input');
+        input.value = index === 0 ? 'A' : 'B'; input.checked = false;
+        option.querySelector('img').src = art.image; option.querySelector('img').alt = art.alt;
+        option.querySelector('strong').textContent = `${input.value}｜${art.name}`;
+        option.querySelector('.artwork-info').lastChild.textContent = art.title;
+      });
+      document.querySelector('#reason-one').value = ''; document.querySelector('#reason-two').value = '';
+      document.querySelectorAll('.criteria input').forEach(input => input.checked = false);
+      result.textContent = ''; completeButton.textContent = '完成並保存觀察'; currentEntryId = null;
+    }
+    renderProgress(); renderHistory();
+    document.querySelector('#next-practice').addEventListener('click', renderPair);
+    completeButton.addEventListener('click', () => {
+      const choice = document.querySelector('input[name="design"]:checked');
+      const reasons = [document.querySelector('#reason-one').value.trim(), document.querySelector('#reason-two').value.trim()];
+      const criteria = [...document.querySelectorAll('.criteria input:checked')];
+      if (!choice || reasons.some(reason => !reason) || criteria.length === 0) {
+        result.textContent = '請選一張、寫下兩個理由，並勾選至少一個判斷角度。';
+        result.style.color = '#9b442d';
+        return;
+      }
+      if (!currentEntryId) entries.push({ id: crypto.randomUUID(), date: new Date().toISOString(), choice: choice.value, chosenArtwork: pair[choice.value === 'A' ? 0 : 1].name, reasons, criteria: criteria.map(item => item.value) });
+      else entries = entries.map(entry => entry.id === currentEntryId ? { ...entry, choice: choice.value, reasons, criteria: criteria.map(item => item.value) } : entry);
+      currentEntryId = entries[entries.length - 1].id;
+      localStorage.setItem(progressKey, JSON.stringify(entries)); renderProgress(); renderHistory();
+      result.textContent = `已保存！你選了 ${choice.value}，從「${criteria.map(item => item.value).join('、')}」角度寫下兩個觀察理由。`;
+      result.style.color = '#28634e';
+      completeButton.textContent = '更新這次觀察';
+    });
+  </script>
+</body>
+</html>
